@@ -11,6 +11,8 @@ import FreeTrial from "@/pages/FreeTrial";
 import Success from "@/pages/Success";
 import Cancel from "@/pages/Cancel";
 import Demo from "@/pages/Demo";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ function Router() {
       <Route path="/success" component={Success} />
       <Route path="/cancel" component={Cancel} />
       <Route path="/demo" component={Demo} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route component={NotFound} />
     </Switch>
   );
