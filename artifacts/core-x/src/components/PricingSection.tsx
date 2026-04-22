@@ -1,17 +1,32 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { startCheckout, type PlanKey } from "@/lib/stripe";
 
 export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(true);
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubscribe(planKey: PlanKey) {
+    setError(null);
+    setLoadingPlan(planKey);
+    try {
+      await startCheckout(planKey, isYearly ? "year" : "month");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start checkout.");
+      setLoadingPlan(null);
+    }
+  }
 
   const plans = [
     {
       name: "Starter",
+      planKey: "starter" as const,
       description: "For small setups just getting started.",
       monthlyPrice: 12000,
       yearlyPrice: 9600,
@@ -28,6 +43,7 @@ export default function PricingSection() {
     },
     {
       name: "Growth",
+      planKey: "growth" as const,
       description: "For growing gyms that need more power.",
       monthlyPrice: 25000,
       yearlyPrice: 20000,
@@ -45,6 +61,7 @@ export default function PricingSection() {
     },
     {
       name: "Pro",
+      planKey: "pro" as const,
       description: "For established gyms scaling up.",
       monthlyPrice: 45000,
       yearlyPrice: 36000,
@@ -62,6 +79,7 @@ export default function PricingSection() {
     },
     {
       name: "Enterprise",
+      planKey: null,
       description: "For multi-branch gym chains.",
       monthlyPrice: "Custom",
       yearlyPrice: "Custom",
@@ -98,6 +116,12 @@ export default function PricingSection() {
             </span>
           </div>
         </div>
+
+        {error && (
+          <div className="max-w-2xl mx-auto mb-8 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm text-center">
+            {error}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {plans.map((plan, index) => (
@@ -148,14 +172,31 @@ export default function PricingSection() {
               </CardContent>
               
               <CardFooter>
-                <Link href={plan.name === 'Enterprise' ? '/demo' : '/free-trial'} className="w-full">
-                  <Button 
+                {plan.planKey ? (
+                  <Button
+                    onClick={() => handleSubscribe(plan.planKey as PlanKey)}
+                    disabled={loadingPlan !== null}
                     className={`w-full font-semibold ${plan.popular ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-900'}`}
                     variant={plan.popular ? "default" : "secondary"}
                   >
-                    {plan.cta}
+                    {loadingPlan === plan.planKey ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Redirecting...
+                      </>
+                    ) : (
+                      plan.cta
+                    )}
                   </Button>
-                </Link>
+                ) : (
+                  <Link href="/demo" className="w-full">
+                    <Button
+                      className="w-full font-semibold bg-slate-100 hover:bg-slate-200 text-slate-900"
+                      variant="secondary"
+                    >
+                      {plan.cta}
+                    </Button>
+                  </Link>
+                )}
               </CardFooter>
             </Card>
           ))}
