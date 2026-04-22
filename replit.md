@@ -2,7 +2,7 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript. Contains a Core X gym management SaaS landing page and an API server.
 
 ## Stack
 
@@ -15,6 +15,34 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+
+## Artifacts
+
+### Core X Landing Page (`artifacts/core-x`)
+- **Type**: React + Vite (frontend-only)
+- **Preview path**: `/`
+- **Description**: Full SaaS landing page for Core X gym management software
+- **Tech**: React, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Lucide React, react-icons, wouter
+
+**Pages:**
+- `/` — Full landing page (Navbar, Hero, Features, Why Choose, Product Showcase, Pricing, Free Trial, Onboarding Steps, Testimonials, FAQ, Final CTA, Footer)
+- `/signup` — Account creation form
+- `/login` — Login form
+- `/pricing` — Standalone pricing page
+- `/free-trial` — Free trial signup page
+- `/demo` — Book a demo form
+- `/success` — Payment success page
+- `/cancel` — Payment cancelled page
+
+**Components:** `artifacts/core-x/src/components/`
+- Navbar, HeroSection, FeaturesSection, WhyChooseSection, ProductShowcase, PricingSection, FreeTrialSection, OnboardingSteps, TestimonialsSection, FAQSection, FinalCTA, Footer
+
+**Color Theme:** Navy/blue SaaS palette — deep slate-900 dark backgrounds, electric blue-600 accents, white light sections
+
+### API Server (`artifacts/api-server`)
+- **Type**: Express 5 API
+- **Preview path**: `/api`
+- **Description**: Shared backend API server (currently only health check)
 
 ## Key Commands
 

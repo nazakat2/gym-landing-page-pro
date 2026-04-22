@@ -1,0 +1,262 @@
+Create a full professional SaaS landing page for a Gym Management Software called "Core X".
+
+Tech Stack:
+- Next.js 16+ (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React icons
+- Framer Motion for smooth animations
+- Fully mobile responsive
+- Production-ready and deployable on Vercel
+
+Design Requirements:
+- Premium SaaS style UI
+- Clean and modern layout
+- White/light background with blue gradient accents
+- Rounded cards, soft shadows, glassmorphism where appropriate
+- Strong typography hierarchy
+- Conversion-focused layout
+- Responsive across mobile, tablet, laptop, and desktop
+
+Brand:
+- Product Name: Core X
+- Tagline: All-in-One Gym Management Platform
+- Tone: Professional, trustworthy, modern, scalable
+
+Build the following sections:
+
+1. Navbar
+- Logo: Core X
+- Links: Features, Pricing, FAQ, Contact
+- CTA buttons:
+  - Start Free Trial
+  - Book Demo
+- Sticky navbar with blur effect on scroll
+- Mobile hamburger menu
+
+2. Hero Section
+- Large headline:
+  "All-in-One Gym Management Platform"
+- Subheadline:
+  "Manage members, billing, attendance, classes, and grow your gym with Core X — the smartest way to run your fitness business."
+- CTA buttons:
+  - Start Free Trial
+  - Book Demo
+- Add a right-side hero visual:
+  - laptop dashboard mockup
+  - mobile app preview
+- Add small trust badges under CTA:
+  - Secure & Reliable
+  - Cloud Based
+  - Trusted by Gyms
+
+3. Features Section
+Create a premium 6-card feature grid with icon, title, and short description:
+- Member Management
+- Attendance Tracking
+- Billing & Invoices
+- POS & Sales
+- Reports & Analytics
+- Member Mobile App
+
+Use hover animations and clean card layout.
+
+4. Why Choose Core X Section
+Create a comparison/value section with icons and short content:
+- All-in-one gym system
+- Mobile app included
+- Real-time analytics
+- Easy billing and attendance
+- Faster operations
+- Better member experience
+
+5. Product Showcase Section
+Create 2-column alternating layout sections:
+A. Admin Panel
+- Dashboard analytics
+- Members
+- Billing
+- Inventory
+- Reports
+B. Member Mobile App
+- Membership status
+- Workout plans
+- Diet plans
+- Class booking
+- Progress tracking
+- Notifications
+
+6. Pricing Section
+Create 4 modern pricing cards with a monthly/yearly toggle UI.
+
+Plans:
+
+Starter
+- PKR 12,000/month
+- USD 39/month
+- Features:
+  - Member Management
+  - Attendance
+  - Billing
+  - Basic Reports
+  - Admin Panel Access
+  - Up to 300 members
+
+Growth (mark as Most Popular)
+- PKR 25,000/month
+- USD 79/month
+- Features:
+  - Everything in Starter
+  - POS & Sales
+  - Inventory
+  - Employees
+  - Notifications
+  - Workout & Diet Plan Management
+  - Mobile App for Members
+  - Up to 1000 members
+
+Pro
+- PKR 45,000/month
+- USD 149/month
+- Features:
+  - Everything in Growth
+  - Advanced analytics
+  - PDF reports
+  - Business settings
+  - Admin roles & permissions
+  - Priority support
+  - Custom branding
+  - Unlimited members
+
+Enterprise
+- Custom Pricing
+- Features:
+  - Multi-branch
+  - Custom integrations
+  - Dedicated support
+  - Custom onboarding
+  - Custom modules
+  - SLA support
+
+Pricing card requirements:
+- One highlighted “Most Popular” card for Growth
+- Clear CTA button on each plan
+- Small note for yearly billing discount
+
+7. Free Trial Section
+Create a conversion-focused section explaining the free trial:
+- 14-day free trial
+- No setup hassle
+- Fast onboarding
+- Cancel anytime
+- No hidden fees
+
+Include CTA:
+- Start Your Free Trial
+
+8. Admin Signup Flow Section
+Create a UI section/mockup for admin onboarding flow:
+- Step 1: Create account
+- Step 2: Verify email
+- Step 3: Add gym details
+- Step 4: Choose subscription plan
+- Step 5: Access dashboard
+
+Show it as a 5-step modern visual process.
+
+9. Stripe Subscription Integration Section
+Add a developer-ready subscription flow explanation in UI/content:
+- Choose a plan
+- Proceed to Stripe Checkout
+- Payment success page
+- Subscription activated
+- Admin redirected to dashboard
+
+Also generate code architecture for:
+- Stripe Checkout integration
+- Webhook endpoint
+- Subscription status handling
+- Billing success/cancel pages
+
+10. Testimonials Section
+Add 3 testimonials from gym owners with:
+- Name
+- Role
+- Gym name
+- Short quote
+
+11. FAQ Section
+Create accordion FAQ:
+- Do you offer a free trial?
+- Is the mobile app included?
+- Can I change my subscription later?
+- Does Core X support multiple branches?
+- Is setup difficult?
+- Do you support custom branding?
+
+12. Final CTA Section
+Big conversion block:
+- Heading:
+  "Start Managing Your Gym Like a Pro"
+- Subtext:
+  "Launch faster, manage smarter, and grow your fitness business with Core X."
+- Buttons:
+  - Start Free Trial
+  - Book Demo
+
+13. Footer
+- Logo and short brand description
+- Links:
+  - Features
+  - Pricing
+  - FAQ
+  - Contact
+  - Privacy Policy
+  - Terms
+- Social icons
+- Copyright
+
+Functional Requirements:
+- Use reusable components
+- Use clean folder structure
+- SEO metadata included
+- Smooth scrolling
+- Accessible UI
+- Optimized images
+- Responsive design everywhere
+- Production-ready code quality
+
+Important:
+Also generate complete code structure for these pages:
+- Landing page
+- Pricing page
+- Sign up page
+- Login page
+- Free trial page
+- Stripe success page
+- Stripe cancel page
+- Admin onboarding page
+
+Also include:
+- Next.js folder structure
+- Components folder structure
+- Example dummy data
+- Clean CTA copywriting
+- Ready-to-use Tailwind classes
+
+Backend / Integration Notes:
+- Prepare frontend to integrate with Stripe subscription payments
+- Support monthly and yearly billing
+- Include placeholder environment variables:
+  - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  - STRIPE_SECRET_KEY
+  - STRIPE_WEBHOOK_SECRET
+- Add sample API route examples for Stripe checkout and webhook handling
+
+Output Required:
+- Complete working Next.js code
+- Reusable components
+- Responsive production-ready UI
+- Vercel-ready setup
+- Clean modern SaaS design
