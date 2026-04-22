@@ -48,9 +48,26 @@ export async function getUncachableResendClient(): Promise<{
   fromEmail: string;
 }> {
   const { apiKey, fromEmail } = await getCredentials();
+  // Resend requires a verified sender domain. Personal email domains (gmail.com,
+  // yahoo.com, etc.) are not allowed. If the configured from_email isn't on a
+  // verified domain, fall back to Resend's universal sandbox sender.
+  const PERSONAL_DOMAINS = [
+    "gmail.com",
+    "yahoo.com",
+    "hotmail.com",
+    "outlook.com",
+    "icloud.com",
+    "live.com",
+    "aol.com",
+  ];
+  const domain = fromEmail?.split("@")[1]?.toLowerCase();
+  const safeFrom =
+    fromEmail && domain && !PERSONAL_DOMAINS.includes(domain)
+      ? fromEmail
+      : "onboarding@resend.dev";
+
   return {
     client: new Resend(apiKey),
-    // Resend requires a verified sender; fall back to onboarding domain for sandbox use.
-    fromEmail: fromEmail || "onboarding@resend.dev",
+    fromEmail: safeFrom,
   };
 }
